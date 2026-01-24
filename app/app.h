@@ -3,8 +3,9 @@
 #include <list>
 #include <string>
 #include <istream>
+#include <map>
 
-namespace vsite::oop::v9 
+namespace vsite::oop::v9
 {
 	void fill_vector(std::vector<int>& v, size_t n);
 	void remove_element(std::vector<int>& v, size_t index);
@@ -17,12 +18,10 @@ namespace vsite::oop::v9
 	unsigned int unique_numbers(std::istream& in);
 
 	class word_frequency {
-		std::vector<std::string> words;
-		std::vector<size_t> counts;
+		std::map<std::string, unsigned int> freq;
 	public:
 		word_frequency(std::istream& in);
 		unsigned int frequency(const std::string& word) const;
 		unsigned int count() const;
 	};
-
 }
